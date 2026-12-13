@@ -22,6 +22,7 @@ export const themes: Theme[] = [
   { skill: 'long-form', id: 'colorful-purple', name: 'Hand-Drawn Infographic', description: 'Near-white paper, bold black and periwinkle headline, marker handwriting, coral and blue offset boxes, mint callout pill', swatches: ['#F9F9F7', '#1D1D1D', '#8B97EE', '#EE8E72', '#A2AEF5'], isDefault: false },
   { skill: 'long-form', id: 'clean-creator', name: 'Clean Creator', description: 'Presenter first, minimal motion. Burgundy-black ground with a raspberry glow, warm-white glowing titles behind the presenter, ringed number lists, glow-focus roadmap, side-column slides, UI click-target zooms, check-mark recap cards', swatches: ['#210A12', '#FAF9F8', '#92205A', '#E25C8E'], isDefault: false },
   { skill: 'long-form', id: 'teal-spotlight', name: 'Teal Spotlight', description: 'Deep teal ground with one marigold pop. Spotlight-box zooms that dim and blur the rest, tilted lower-third tags with bold shadows, dark title cards with a marigold key-phrase block, light explainer cards', swatches: ['#0A1F24', '#F7FAF9', '#14B8A6', '#FFC83D'], isDefault: false },
+  { skill: 'long-form', id: 'marker-board', name: 'Marker Board', description: 'Talking head with whiteboard writing: black marker handwriting writes on as you speak, beside you or on a full white board, with red underlines, circles, arrows and circled numbers', swatches: ['#FBFBF8', '#151515', '#E0352B'], isDefault: false },
 ];
 
 export const themesFor = (skill: SkillId) => themes.filter((theme) => theme.skill === skill);

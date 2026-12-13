@@ -1,6 +1,6 @@
 ---
 name: theme-renderer
-description: Render an approved editorial-directive.json with a theme's ready-made components, with no per-video graphics code. Use after the directive is validated, for themes that have a registry (clean-creator, teal-spotlight, personal, navy-amber, lime-tech).
+description: Render an approved editorial-directive.json with a theme's ready-made components, with no per-video graphics code. Use after the directive is validated, for themes that have a registry (clean-creator, teal-spotlight, personal, navy-amber, lime-tech, marker-board).
 ---
 
 # Theme renderer
@@ -92,3 +92,20 @@ Titles use a second, condensed font face: tokens `fonts.display` / `display_widt
 
 - Delivery size must equal source size.
 - A card's soft glow may reach a few pixel levels into the protected region; `render/safe.json` reports the maximum.
+
+## Marker Board components (registry v1)
+
+Talking head plus whiteboard writing (black marker, one red accent). Handwriting writes on from each `cue`;
+`**word**` gets a red underline. Style guide: `presenter-long-form-editor/references/themes/marker-board.md`.
+
+| Component | Treatment | Use for |
+|---|---|---|
+| `board-title` | FULLSCREEN_MOTION | cut to the board: handwritten title, optional red key phrase with an underline |
+| `board-list` | FULLSCREEN_MOTION | board title with a red underline, up to 5 points with hand-circled numbers (`numbered: false` for dashes) |
+| `marker-words` | OVERLAY_CARD, SELECTIVE_TEXT | 1 to 4 handwritten lines beside the presenter, on a white panel (`panel: false` for a plain light wall) |
+| `circle-word` | SELECTIVE_TEXT | one big word, then a red loop around it; optional lead-in line |
+| `arrow-note` | OVERLAY_CARD, SELECTIVE_TEXT | short note plus a red arrow toward `direction` (left, right, up, down) inside its box |
+| `board-inset` | PRESENTER_INSET | presenter in a hand-framed window, title and numbered points written on the board beside it |
+
+Overlay components draw only inside their `layout` box. Font: Caveat (OFL), in the theme's `fonts/`.
+Not yet components: sound effects, a visible pen tip, punch-in zooms.

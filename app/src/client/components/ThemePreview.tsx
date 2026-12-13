@@ -18,6 +18,7 @@ const copy: Record<string, [string, string, string]> = {
   'colorful-purple': ['Ideas with personality.', 'A little color. A lot of clarity.', 'Make the message stick.'],
   'clean-creator': ['Say it clearly.', 'One idea at a time', 'Here is the recap.'],
   'teal-spotlight': ['Look closer.', 'Spotlight what matters', 'Now you know.'],
+  'marker-board': ['Say it. Write it.', 'One point at a time', 'That is the whole game.'],
 };
 
 export function ThemeArtwork({ theme, time = 0 }: { theme: Theme; time?: number }) {
@@ -25,8 +26,8 @@ export function ThemeArtwork({ theme, time = 0 }: { theme: Theme; time?: number 
   const scene = sampleScene(time);
   const local = time - scene * 5;
   const [paper, ink, accent, extra = accent] = theme.swatches;
-  const sketch = ['warm-paper', 'dark-sketch', 'blackboard-style', 'colorful-purple'].includes(theme.id);
-  const pen = theme.id === 'blackboard-style' || theme.id === 'colorful-purple';
+  const sketch = ['warm-paper', 'dark-sketch', 'blackboard-style', 'colorful-purple', 'marker-board'].includes(theme.id);
+  const pen = theme.id === 'blackboard-style' || theme.id === 'colorful-purple' || theme.id === 'marker-board';
   const title = copy[theme.id][scene];
   const shown = time > 0 && (theme.id === 'navy-amber' || pen) ? title.slice(0, Math.max(1, Math.floor(local * 22))) : title;
   const circle = sketch || theme.id === 'lime-tech';

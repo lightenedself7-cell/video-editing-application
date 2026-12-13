@@ -1,0 +1,188 @@
+{
+  "theme": "marker-board",
+  "version": 1,
+  "components": {
+    "board-title": {
+      "summary": "Cut to the white board: a handwritten title writes on, then an optional red key phrase with a black underline.",
+      "treatments": [
+        "FULLSCREEN_MOTION"
+      ],
+      "touches_presenter": true,
+      "needs": [],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true
+        },
+        "key": {
+          "type": "string"
+        },
+        "cue": {
+          "type": "number"
+        }
+      }
+    },
+    "board-list": {
+      "summary": "Cut to the white board: a title with a red underline, then up to 5 points written on one per cue, each with a red hand-circled number (or a dash when numbered is false).",
+      "treatments": [
+        "FULLSCREEN_MOTION"
+      ],
+      "touches_presenter": true,
+      "needs": [],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true
+        },
+        "cue": {
+          "type": "number"
+        },
+        "numbered": {
+          "type": "boolean"
+        },
+        "rows": {
+          "type": "array",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "items": {
+            "text": {
+              "type": "string",
+              "required": true
+            },
+            "cue": {
+              "type": "number",
+              "required": true
+            }
+          }
+        }
+      }
+    },
+    "marker-words": {
+      "summary": "Handwritten lines write on beside the presenter as they are spoken; **word** gets a red underline. White board panel behind by default (panel false writes straight on a plain light wall).",
+      "treatments": [
+        "OVERLAY_CARD",
+        "SELECTIVE_TEXT"
+      ],
+      "touches_presenter": false,
+      "needs": [
+        "layout"
+      ],
+      "props": {
+        "rows": {
+          "type": "array",
+          "required": true,
+          "min": 1,
+          "max": 4,
+          "items": {
+            "text": {
+              "type": "string",
+              "required": true
+            },
+            "cue": {
+              "type": "number",
+              "required": true
+            }
+          }
+        },
+        "panel": {
+          "type": "boolean"
+        },
+        "size": {
+          "type": "number"
+        }
+      }
+    },
+    "circle-word": {
+      "summary": "One big handwritten word beside the presenter, then a red loop is drawn around it; optional small lead-in line above.",
+      "treatments": [
+        "SELECTIVE_TEXT"
+      ],
+      "touches_presenter": false,
+      "needs": [
+        "layout"
+      ],
+      "props": {
+        "word": {
+          "type": "string",
+          "required": true
+        },
+        "cue": {
+          "type": "number",
+          "required": true
+        },
+        "lead": {
+          "type": "string"
+        },
+        "panel": {
+          "type": "boolean"
+        }
+      }
+    },
+    "arrow-note": {
+      "summary": "A short handwritten note, then a red hand-drawn arrow toward one side of its box (direction left, right, up or down), e.g. pointing at the presenter or a screen. No panel by default.",
+      "treatments": [
+        "OVERLAY_CARD",
+        "SELECTIVE_TEXT"
+      ],
+      "touches_presenter": false,
+      "needs": [
+        "layout"
+      ],
+      "props": {
+        "text": {
+          "type": "string",
+          "required": true
+        },
+        "cue": {
+          "type": "number",
+          "required": true
+        },
+        "direction": {
+          "type": "string"
+        },
+        "panel": {
+          "type": "boolean"
+        }
+      }
+    },
+    "board-inset": {
+      "summary": "Presenter shrinks into a hand-framed window (left or right, from presenter_layout); the rest becomes the board with a handwritten title and numbered points, one per cue.",
+      "treatments": [
+        "PRESENTER_INSET"
+      ],
+      "touches_presenter": true,
+      "needs": [
+        "presenter_layout"
+      ],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true
+        },
+        "cue": {
+          "type": "number"
+        },
+        "source_cx": {
+          "type": "number"
+        },
+        "rows": {
+          "type": "array",
+          "required": false,
+          "min": 1,
+          "max": 5,
+          "items": {
+            "text": {
+              "type": "string",
+              "required": true
+            },
+            "cue": {
+              "type": "number",
+              "required": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

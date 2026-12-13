@@ -1,0 +1,23 @@
+# `marker-board` (Marker Board: talking head + whiteboard writing)
+- **Aesthetic**: A talking-head explainer where the key words get written on a whiteboard in black marker as they are spoken. Inspired by Alex Hormozi's whiteboard videos (reference: "It's Unsexy, But It Will Make You Rich", youtu.be/rRI0iH-cpjg). The presenter stays the star; the writing backs up the one point being made right now.
+- **Status**: first pass. The palette, font and timing were set from a description of the reference, not sampled from its frames. Tune `skills/theme-renderer/themes/marker-board/tokens.json` against screenshots.
+- **Palette**:
+  - Board: off-white `#FBFBF8`, flat. No grid, texture or vignette.
+  - Ink: marker black `#151515` for all writing and frames.
+  - Accent: marker red `#E0352B`, used only for marks: underlines, circles, arrows, circled numbers, and the key phrase on a title card.
+  - Muted: `#5E5E5E` for small lead-in lines.
+- **Typography**: Caveat (variable, OFL, bundled in the theme's `fonts/`). Weight 500 for body, 700 for titles and `**bold**` words. Sentence case.
+- **Motion**:
+  - Handwriting writes on left to right at about 24 characters a second (0.25 to 0.9 s a line), starting on the spoken word (`cue`).
+  - Marks (underline, circle, arrow) draw on right after the words they mark.
+  - In and out are quick (4 to 5 frames), close to hard cuts.
+  - Strokes wobble slightly and loops overshoot their start so they read as drawn by hand.
+- **Mixing** (when to use which):
+  - Presenter talking, one idea to back up: `marker-words` (one to four short lines) or `circle-word` (the single word that matters).
+  - Pointing at something on screen or at the presenter: `arrow-note`.
+  - Section openers and big claims: cut to the board with `board-title`.
+  - Steps, reasons, lists: `board-list` (full board) or `board-inset` (presenter stays visible in a framed window).
+  - Aim for a graphic every 10 to 20 seconds. Leave stretches of clean presenter between them.
+- **Copy rules**: write what is said, shortened. At most 5 words a line. One `**bold**` word a line at most; it gets the red underline.
+- **Backgrounds**: overlays sit on a white board panel by default, so they read over any room. Set `"panel": false` only when the wall behind the presenter is plain and light.
+- **Not done yet**: sound effects (marker squeak, pop), a visible pen tip, punch-in zooms, word-by-word captions. Add them as components if they recur.

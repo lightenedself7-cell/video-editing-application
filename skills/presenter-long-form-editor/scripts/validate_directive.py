@@ -29,6 +29,7 @@ ALLOWED_THEMES = {
     "colorful-purple",
     "clean-creator",
     "teal-spotlight",
+    "marker-board",
 }
 
 SEGMENT_KINDS = {"camera", "voiceover"}
